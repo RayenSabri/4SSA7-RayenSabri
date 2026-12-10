@@ -1,7 +1,13 @@
 apiVersion: 1
 
+# Supprime l'ancienne datasource (créée sans uid fixe) avant de la recréer
+deleteDatasources:
+  - name: Prometheus
+    orgId: 1
+
 datasources:
   - name: Prometheus
+    uid: prometheus
     type: prometheus
     access: proxy
     url: http://prometheus:9090
